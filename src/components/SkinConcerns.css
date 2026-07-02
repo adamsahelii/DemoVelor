@@ -1,0 +1,121 @@
+.skin-concerns {
+  background: var(--color-bg);
+}
+
+.concerns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.concern-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.45s var(--ease-velor), box-shadow 0.45s var(--ease-velor);
+}
+
+.concern-card:hover,
+.concern-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.concern-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.concern-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-velor);
+}
+
+.concern-card:hover .concern-image-wrap img,
+.concern-card:focus-visible .concern-image-wrap img {
+  transform: scale(1.08);
+}
+
+.concern-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(44, 36, 31, 0.55) 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.concern-card:hover .concern-image-overlay,
+.concern-card:focus-visible .concern-image-overlay {
+  opacity: 1;
+}
+
+.concern-body {
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.concern-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.concern-description {
+  font-size: 14px;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}
+
+.concern-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transform: translateY(-6px) scale(0.9);
+  opacity: 0;
+  transition: transform 0.4s var(--ease-velor), opacity 0.4s ease;
+}
+
+.concern-card:hover .concern-arrow,
+.concern-card:focus-visible .concern-arrow {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 980px) {
+  .concerns-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .concerns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .concern-arrow {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

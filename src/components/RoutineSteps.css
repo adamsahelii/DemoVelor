@@ -1,0 +1,69 @@
+.routine-steps {
+  background: var(--color-bg-alt);
+}
+
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+.routine-card {
+  text-align: left;
+}
+
+.routine-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: var(--color-sage);
+}
+
+.routine-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-velor);
+}
+
+.routine-card:hover .routine-image-wrap img {
+  transform: scale(1.08) rotate(-1deg);
+}
+
+.routine-number {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.routine-title {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.routine-text {
+  font-size: 13.5px;
+  color: var(--color-text-soft);
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .routine-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .routine-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

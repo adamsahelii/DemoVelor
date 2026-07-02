@@ -1,0 +1,109 @@
+.newsletter {
+  position: relative;
+  background: var(--color-text);
+  color: var(--color-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.newsletter-glow {
+  width: 480px;
+  height: 480px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-peach);
+  opacity: 0.18;
+  z-index: -1;
+}
+
+.newsletter-inner {
+  display: flex;
+  justify-content: center;
+}
+
+.newsletter-content {
+  max-width: 560px;
+  text-align: center;
+}
+
+.newsletter-content .section-title {
+  color: var(--color-bg);
+}
+
+.newsletter-content .section-subtitle {
+  color: rgba(250, 245, 239, 0.78);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.newsletter-form {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.newsletter-input {
+  flex: 1;
+  max-width: 320px;
+  padding: 15px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(250, 245, 239, 0.3);
+  background: rgba(250, 245, 239, 0.08);
+  color: var(--color-bg);
+  font-size: 14px;
+}
+
+.newsletter-input::placeholder {
+  color: rgba(250, 245, 239, 0.55);
+}
+
+.newsletter-input:focus-visible {
+  outline: 2px solid var(--color-peach);
+  outline-offset: 2px;
+}
+
+.newsletter-btn {
+  background: var(--color-peach);
+  color: var(--color-text);
+}
+
+.newsletter-btn:hover {
+  background: var(--color-bg);
+}
+
+.newsletter-success {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 245, 239, 0.1);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.newsletter-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-peach);
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .newsletter-input {
+    max-width: none;
+  }
+}

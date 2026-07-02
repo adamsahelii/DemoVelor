@@ -1,0 +1,51 @@
+.ribbon {
+  background: var(--color-text);
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbon-scroll 26s linear infinite;
+}
+
+.ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 28px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--color-bg);
+  white-space: nowrap;
+}
+
+.ribbon-dot {
+  color: var(--color-peach);
+  font-style: normal;
+}
+
+@keyframes ribbon-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .ribbon-item {
+    font-size: 16px;
+    padding: 0 18px;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+}
